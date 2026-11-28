@@ -40,7 +40,7 @@ from Commands.Keys import Button, Hat, Direction
 # =============================================================================
 
 # 【0. バージョン管理】
-VERSION = '2.2.0'
+VERSION = '2.2.1'
 
 # 【外部設定ファイルのパス】
 # config.json に詳細設定を記述してください
@@ -458,7 +458,7 @@ class ZA_DonutV188(ImageProcPythonCommand):
     # PCME 0.2.0 以降は NAME をソースから構文解析だけで読む（実行しない）。
     # f 文字列や変数を使うと「not a literal」として無視され、コマンド一覧に出なくなるので、必ず文字列リテラルで書く。
     # バージョンを上げるときは、上の VERSION とこの NAME の両方を書き換えること。
-    NAME = "ZA ドーナツ厳選 v2.2.0"
+    NAME = "ZA ドーナツ厳選 v2.2.1"
 
     THRESHOLD_LABEL = THRESHOLD_LABEL
     THRESHOLD_ICON  = THRESHOLD_ICON
@@ -530,6 +530,7 @@ class ZA_DonutV188(ImageProcPythonCommand):
         files = {
             'dosari_label':   'dosari_label.png',
             'lv2': 'lv2.png',
+            'lv1': 'lv1.png',
             'lv3': 'lv3.png',
             'result_text': 'result_text.png'
         }
@@ -1751,7 +1752,7 @@ class _SettingsDialog:
         return f
 
     def _levels(self, parent, label, var):
-        return self._radios(parent, label, var, [('3', 'Lv3 のみ'), ('2', 'Lv2 以上'), ('1', 'Lv1 以上 ※')])
+        return self._radios(parent, label, var, [('3', 'Lv3 のみ'), ('2', 'Lv2 以上'), ('1', 'Lv1 以上')])
 
     # ---------------------------------------------------------------- 画面
     def show(self):
@@ -1881,10 +1882,8 @@ class _SettingsDialog:
         self._note(tf, '　どうぐの種類は抽選です。1つめか2つめのどちらかが条件のレベルで付けば成功にします（1つめと同じものを選ぶと「選ばない」と同じ）。',
                    pady=(0, 4))
         self._radios(tf, 'どっさりパワーのレベル', self.v_level_size,
-                     [('3', 'Lv3 のみ'), ('2', 'Lv2 以上'), ('1', 'Lv1 以上 ※'), ('0', '選ばない')])
+                     [('3', 'Lv3 のみ'), ('2', 'Lv2 以上'), ('1', 'Lv1 以上'), ('0', '選ばない')])
         self._levels(tf, 'どうぐパワーのレベル', self.v_level_extra)
-        self._note(tab_target, '※ Lv1 の画像（lv1.png）は同梱していないため、「Lv1 以上」は今は「Lv2 以上」と同じ動きです。',
-                   side='bottom', pady=(8, 0))
 
         # --- タブ2: 回数・リセット
         r = tab_run

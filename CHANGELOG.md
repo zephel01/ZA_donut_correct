@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-11-28
+
+### Fixed
+
+- レベル指定「Lv1 以上」で Lv1 のパワーが検出されなかった問題。`LegendsZA/lv1.png` を同梱し、読み込むように変更。設定画面の「Lv1 以上 ※」の注意書きを削除
+
 ## [2.2.0] - 2026-11-21
 
 ### Added
@@ -144,6 +150,7 @@
 - デバッグ機能の修正
 - エリア判定を追加
 
-[Unreleased]: https://github.com/zephel01/ZA_donut_correct/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/zephel01/ZA_donut_correct/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/zephel01/ZA_donut_correct/releases/tag/v2.2.1
 [2.2.0]: https://github.com/zephel01/ZA_donut_correct/releases/tag/v2.2.0
 [2.1.0]: https://github.com/zephel01/ZA_donut_correct/releases/tag/v2.1.0

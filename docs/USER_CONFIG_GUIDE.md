@@ -1,6 +1,6 @@
 # 設定ガイド（config.json）
 
-対象バージョン: `ZA_donut_correct.py` v<!-- version -->2.2.0<!-- /version -->
+対象バージョン: `ZA_donut_correct.py` v<!-- version -->2.2.1<!-- /version -->
 
 `config.json` は `ZA_donut_correct.py` の動作をすべて決める設定ファイルです。メインロジック（`ZA_donut_correct.py`）を更新しても、設定値は上書きされません。
 
@@ -75,7 +75,7 @@ v2.1.0 から、Poke-Controller で **Start を押すと設定画面が開き、
 
 ### 使い方
 
-1. コマンド一覧で「ZA ドーナツ厳選 v<!-- version -->2.2.0<!-- /version -->」を選び、Start を押す
+1. コマンド一覧で「ZA ドーナツ厳選 v<!-- version -->2.2.1<!-- /version -->」を選び、Start を押す
 2. 設定画面で、レシピと各タブの項目を選ぶ
 3. 「開始」を押すと、その設定で動き始めます。「キャンセル」（または Esc・ウィンドウを閉じる）なら何もしません
 
@@ -115,7 +115,7 @@ v2.1.0 から、Poke-Controller で **Start を押すと設定画面が開き、
 
 ### Poke-Controller-Modified-Extension 0.2.0 での注意
 
-- コマンド名は「ZA ドーナツ厳選 v<!-- version -->2.2.0<!-- /version -->」です。0.2.0 は `NAME` を構文解析だけで読むため、v2.1.0 では `NAME` を文字列リテラルで書いています（v2.0.0 までの f 文字列では一覧に出ませんでした。[SCRIPTS_GUIDE.md](SCRIPTS_GUIDE.md#poke-controller-のコマンド名name)）。
+- コマンド名は「ZA ドーナツ厳選 v<!-- version -->2.2.1<!-- /version -->」です。0.2.0 は `NAME` を構文解析だけで読むため、v2.1.0 では `NAME` を文字列リテラルで書いています（v2.0.0 までの f 文字列では一覧に出ませんでした。[SCRIPTS_GUIDE.md](SCRIPTS_GUIDE.md#poke-controller-のコマンド名name)）。
 - どうぐモード（どうぐ＋どっさり）のドーナツには、ほかくパワーは付きません。v2.1.0 では、config の値に関係なくプログラム側でほかくパワーを判定から外します（`enable_capture_power` / `capture_compromise` は無視、ほかくパワーを含む `tool_conditions` のカスタム条件も使いません）。
 - 設定画面は Poke-Controller のテーマ（ダークなど）の色に合わせます。
 - 設定画面の入力欄・コンボボックスにカーソルがある間は、Poke-Controller 本体の仕組みで、キーボードでの手動操作（ゲーム機へのキー送信）が止まります。
@@ -459,9 +459,9 @@ ZA_donut_correct/
 |---|---|
 | `3` | Lv3 のみ（厳選） |
 | `2` | Lv2, Lv3 |
-| `1` | Lv1, Lv2, Lv3 ※ |
+| `1` | Lv1, Lv2, Lv3 |
 
-※ v2.0.0 では `lv1.png` が同梱されておらず、読み込み処理にも含まれていないため、**`1` を指定しても実質 `2` と同じ（Lv1 は検出されない）**です。Lv1 も拾う方法は [IMAGE_TEMPLATES.md](IMAGE_TEMPLATES.md#lv1-を検出できるようにする) を参照してください。
+v2.2.1 までは `lv1.png` が無く、`1` を指定しても `2` と同じ動きでした。v2.2.1 から Lv1 も検出します（[IMAGE_TEMPLATES.md](IMAGE_TEMPLATES.md#lv1-の検出v221-から)）。
 
 | 項目 | 対象パワー |
 |---|---|
@@ -709,7 +709,7 @@ export TYPE="Ghost, Dark"
 |---|---|---|---|
 | 1 | `day_night_interval: 0` で無効にならない | 毎ループで昼夜切り替えが走り、ドーナツ作成に進まない | `999999` など大きい値を指定 |
 | 2 | `type` のデフォルト値が `"Dradon"`（タイプミス） | `type` を省略すると色違い判定が成立しない | `type` を必ず明記 |
-| 3 | `lv1.png` が同梱されておらず、読み込み対象にも入っていない | レベル指定 `1` が `2` と同じ動作になる | `lv1.png` の追加と、コードへの1行追加（[IMAGE_TEMPLATES.md](IMAGE_TEMPLATES.md#lv1-を検出できるようにする)） |
+| 3 | `lv1.png` が同梱されておらず、読み込み対象にも入っていない | レベル指定 `1` が `2` と同じ動作になる **v2.2.1 で解消**（`lv1.png` を同梱し、読み込むように変更） |
 | 4 | Poke-Controller Modified Extension 0.2.0 以降でコマンド一覧に表示されない | コマンドクラスの `NAME` が f 文字列のため、静的解析で読み取れない | **v2.1.0 で解消**（`NAME` を文字列リテラルに変更。[SCRIPTS_GUIDE.md](SCRIPTS_GUIDE.md#poke-controller-のコマンド名name)） |
 | 5 | どうぐモードで `enable_capture_power: true` にすると成立しない | どうぐ＋どっさりのドーナツにはほかくパワーが付かないのに、判定に使っていた | **v2.1.0 で解消**（プログラム側で、色違いモードのときだけ判定に使う） |
 
